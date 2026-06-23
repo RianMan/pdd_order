@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
+
+if [[ ! -x "$PYTHON_BIN" ]]; then
+  cat >&2 <<EOF
+未找到项目虚拟环境：$PYTHON_BIN
+
+请先执行一次：
+  cd "$ROOT_DIR"
+  python3 -m venv .venv
+  .venv/bin/pip install -r requirements.txt
+EOF
+  exit 1
+fi
+
+if [[ $# -gt 0 && "$1" != -* ]]; then
+  SHOP="$1"
+  shift
+  exec "$PYTHON_BIN" "$ROOT_DIR/scripts/pdd_capture_cdp.py" \
+    --shop "$SHOP" \
+    --launch \
+    --all \
+    --save-body \
+    --stream \
+    --reload-existing \
+    --body-limit 500000 \
+    "$@"
+fi
+
+exec "$PYTHON_BIN" "$ROOT_DIR/scripts/pdd_capture_cdp.py" \
+  --launch \
+  --all \
+  --save-body \
+  --stream \
+  --reload-existing \
+  --body-limit 500000 \
+  "$@"

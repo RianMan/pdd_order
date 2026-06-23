@@ -1,0 +1,21 @@
+.venv/
+.profiles/
+.chrome-profiles/
+captures/
+outputs/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Local/private data
+*.xlsx
+*.xls
+*.csv
+*.ndjson
+*.html
+
+# Runtime/editor noise
+.env
+.env.*
+.idea/
+.vscode/

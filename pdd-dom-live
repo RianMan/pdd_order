@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
+
+if [[ ! -x "$PYTHON_BIN" ]]; then
+  PYTHON_BIN="python3"
+fi
+
+if [[ $# -gt 0 && "$1" != -* ]]; then
+  SHOP="$1"
+  shift
+else
+  SHOP="shop01"
+fi
+
+if [[ "$*" == *"--url"* ]]; then
+  exec "$PYTHON_BIN" "$ROOT_DIR/scripts/pdd_dom_snapshot.py" "$SHOP" --launch --interactive "$@"
+fi
+
+exec "$PYTHON_BIN" "$ROOT_DIR/scripts/pdd_dom_snapshot.py" "$SHOP" \
+  --launch \
+  --interactive \
+  --url "https://mms.pinduoduo.com/orders/list?msfrom=mms_sidenav" \
+  "$@"
